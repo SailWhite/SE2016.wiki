@@ -12,6 +12,12 @@
     [廖雪峰的 Git 教程](http://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000)
 
     请阅读并实践完「标签管理」前的部分，之后的部分可以不看
+    
+    1. Commit Message 的注意事项
+
+       请参考 [The Art of the Commit · An A List Apart Article](http://alistapart.com/article/the-art-of-the-commit)
+
+       注意：Commit Message 写的是对项目内容的更改，请不要出现 Upload 之类与 Github 相关的描述。
 
 Workflow
 ========
