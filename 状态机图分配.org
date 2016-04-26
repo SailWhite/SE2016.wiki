@@ -1,6 +1,6 @@
 - [ ] Activity         
   - 负责人：
-- [ ] Notice           
+- [ ] Notice, NoticeController        
   - 负责人：
 - [ ] Course           
   - 负责人：
@@ -13,6 +13,4 @@
 - [ ] Content          
   - 负责人：
 - [ ] Question         
-  - 负责人：
-- [ ] NoticeController 
   - 负责人：
