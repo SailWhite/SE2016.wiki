@@ -1,11 +1,11 @@
 - [ ] Activity         
-  - 负责人：
+  - 负责人：玄远
 - [ ] Notice, NoticeController        
   - 负责人：陈一鸣
 - [ ] Course           
   - 负责人：
 - [ ] User             
-  - 负责人：
+  - 负责人：玄远
 - [ ] Document         
   - 负责人：
 - [ ] Lecturer         
