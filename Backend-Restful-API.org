@@ -1,0 +1,300 @@
+* Restful API
+** User
+*** Register
+    - =post /users=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "username": "xxx",
+        "password": "xxxxxx"
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "user_id": "xxx"
+        }
+      #+END_EXAMPLE
+*** Login
+    - =get /token=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "username": "xxx",
+        "password": "xxxxxx",
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "token": "random token"
+        }
+      #+END_EXAMPLE
+** Activity
+*** Add
+    - =post /activities=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "user token",
+        "name": "",
+        "schedules": "",
+        "category": "",
+        "participants": {}
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "activity_id": ""
+        }
+      #+END_EXAMPLE
+*** Get activity list starts from id_xxx
+    - =get /activities=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "",
+        "start_id": "id_xxx"
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "activity_list":
+          {
+          ...
+          }
+        }
+      #+END_EXAMPLE
+*** Get a activity with id
+    - =get /activities/{id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "token": "user token",
+        "name": "",
+        "schedules": "",
+        "category": ""
+        }
+      #+END_EXAMPLE
+*** Update
+    - =put /activities/{id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "user token",
+        "name": "",
+        "schedules": "",
+        "category": "",
+        "participants": {}
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "activity_id": ""
+        }
+      #+END_EXAMPLE
+*** Delete
+    - =delete /activities/{id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+      #+END_EXAMPLE
+** Notice
+*** Add
+    - =post /activities/{activity_id}/notices=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "user token",
+        "content": "",
+        "time": "",
+        "participants": {}
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "notice_id": ""
+        }
+      #+END_EXAMPLE
+*** Update
+    - =put /activities/{activity_id}/notices/{notice_id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "user token",
+        "content": "",
+        "time": "",
+        "participants": {}
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "notice_id": ""
+        }
+      #+END_EXAMPLE
+*** Delete
+    - =delete /activities/{activity_id}/notices/{notice_id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+      #+END_EXAMPLE
+** Question
+*** Add
+    - =post /questions=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "user token",
+        "text": "",
+        "time": "",
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "question_id": ""
+        }
+      #+END_EXAMPLE
+*** Get a question with id
+    - =get /questions/{id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "token": "user token",
+        "text": "",
+        "time": "",
+        "answer_list": {}
+        }
+      #+END_EXAMPLE
+*** Update
+    - =put /questions/{id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+         "token": "user token",
+         "text": "",
+         "time": "",
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "question_id": ""
+        }
+      #+END_EXAMPLE
+*** Delete
+    - =delete /questions/{id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+      #+END_EXAMPLE
+** Answer
+*** Add
+    - =post /questions/{question_id}/answers=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": "user token",
+        "content": "",
+        "time": "",
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "answer_id": ""
+        }
+      #+END_EXAMPLE
+*** Get a answer with id
+    - =get /questions/{question_id}/answers/{answer_id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "token": "user token",
+        "content": "",
+        "time": "",
+        }
+      #+END_EXAMPLE
+*** Update
+    - =put /questions/{question_id}/answers/{answer_id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+         "token": "user token",
+         "content": "",
+         "time": "",
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+        {
+        "answer_id": ""
+        }
+      #+END_EXAMPLE
+*** Delete
+    - =delete /questions/{question_id}/answers/{answer_id}=
+    - Request
+      #+BEGIN_EXAMPLE
+        {
+        "token": ""
+        }
+      #+END_EXAMPLE
+    - Response
+      #+BEGIN_EXAMPLE
+        HTTP 200
+      #+END_EXAMPLE
