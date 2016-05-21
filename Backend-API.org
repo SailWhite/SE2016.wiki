@@ -1,9 +1,9 @@
 * User
 ** Register
-   - =post /users=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"regist"
        "username": "xxx",
        "password": "xxxxxx"
        }
@@ -12,138 +12,174 @@
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "user_id": "xxx"
+       "result":"Success" or "Failed"
+       "id": "user id"
        }
      #+END_EXAMPLE
 ** Login
-   - =get /token=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"login",
        "username": "xxx",
-       "password": "xxxxxx",
+       "password": "xxxxxx"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
+       "result":"Success" or "Failed",
        "token": "random token"
        }
      #+END_EXAMPLE
 * Activity
 ** Add
-   - =post /activities=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"addActivity",
        "token": "user token",
-       "name": "",
-       "schedules": "",
-       "category": "",
-       "participants": {}
+       "content": "xxxxxx"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "activity_id": ""
+       "result":"Success" or "Failed",
+       "id": "activity id"
        }
      #+END_EXAMPLE
-** Get activity list starts from id_xxx
-   - =get /activities=
+** Get activity list of a user
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": "",
-       "start_id": "id_xxx",
-       "number", ""
+       "command":"getActivities",
+       "token": "user token"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "activity_list":
-         {
-         ...
-         }
+       "result":"Success" or "Failed"
+       "activities":
+         [
+           {
+           "id":"activity id",
+           "content":"xxxxxx",
+           "author":
+             {
+             "id":"author id",
+             "username":"author name"
+             }
+           },
+           ...
+         ]
        }
      #+END_EXAMPLE
-** Get a activity with id
-   - =get /activities/{id}=
+** Get activity all list
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"getActivities"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "token": "user token",
-       "name": "",
-       "schedules": "",
-       "category": ""
+       "result":"Success" or "Failed"
+       "activities":
+         [
+           {
+           "id":"activity id",
+           "content":"xxxxxx",
+           "author":
+             {
+             "id":"author id",
+             "username":"author name"
+             }
+           },
+           ...
+         ]
        }
      #+END_EXAMPLE
 ** Update
-   - =put /activities/{id}=
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": "user token",
-       "name": "",
-       "schedules": "",
-       "category": "",
-       "participants": {}
+       "command":"updateActivity",
+       "id":"activity id",
+       "content":"xxxxxx",
+       "token": "user token"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "activity_id": ""
+       "result":"Success" or "Failed"
        }
      #+END_EXAMPLE
 ** Delete
-   - =delete /activities/{id}=
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"deleteActivity",
+       "id":"activity id",
+       "token": "user token"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
+       {
+       "result":"Success" or "Failed"
+       }
+     #+END_EXAMPLE
+** Participate activity
+   - Request
+     #+BEGIN_EXAMPLE
+       {
+       "command":"participate",
+       "id":"activity id",
+       "token": "user token"
+       }
+     #+END_EXAMPLE
+   - Response
+     #+BEGIN_EXAMPLE
+       HTTP 200
+       {
+       "result":"Success" or "Failed"
+       }
      #+END_EXAMPLE
 * Notice
 ** Add
-   - =post /activities/{activity_id}/notices=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"addNotice",
        "token": "user token",
-       "content": "",
-       "time": "",
-       "participants": {}
+       "content": "xxxxxx",
+       "time": "push time formated in yy-MM-dd HH:mm:ss",
+       "id": "activity id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "notice_id": ""
+       "result":"Success" or "Failed"
+       "id": "notice id"
        }
      #+END_EXAMPLE
-** Get notices for a user
-   - =get /notices/=
+** Get notices of a user which shuold be pushed
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"getNotice",
        "token": "user token",
        }
      #+END_EXAMPLE
@@ -151,214 +187,264 @@
      #+BEGIN_EXAMPLE
        http 200
        {
-       "notice_list":
-         {
-           "activity_1":
+       "result":"Success" or "Failed"
+       "notices":
+         [
+           {
+           "id":"notice id",
+           "content":"xxxxxx",
+           "author":
              {
-             "name":,
-             "schedule":,
-             "category":
-             },
+             "id":"author id",
+             "username":"author name"
+             }
+           },
            ...
-         }
+         ]
        }
      #+END_EXAMPLE
 ** Update
-   - =put /activities/{activity_id}/notices/{notice_id}=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"updateNotice",
        "token": "user token",
-       "content": "",
-       "time": "",
-       "participants": {}
+       "content": "xxxxxx",
+       "time": "push time formated in yy-MM-dd HH:mm:ss",
+       "id": "notice id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "notice_id": ""
+       "result":"Success" or "Failed"
        }
      #+END_EXAMPLE
 ** Delete
-   - =delete /activities/{activity_id}/notices/{notice_id}=
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"deleteNotice",
+       "token": "user token",
+       "id": "notice id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
+       {
+       "result":"Success" or "Failed"
+       }
      #+END_EXAMPLE
 * Question
 ** Add
-   - =post /questions=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"addQuestion",
        "token": "user token",
-       "text": "",
-       "time": "",
+       "content": "xxxxxx"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "question_id": ""
+       "result":"Success" or "Failed"
+       "id":"question id"
        }
      #+END_EXAMPLE
-** Get question list starts from id_xxx
-   - =get /questions=
+** Get question list of a user
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": "",
-       "start_id": "id_xxx",
-       "number": ""
+       "command":"getQuestions",
+       "token": "user token"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "question_list":
-         {
-         ...
-         }
+       "result":"Success" or "Failed"
+       "questions":
+         [
+           {
+           "id":"question id",
+           "content":"xxxxxx",
+           "author":
+             {
+             "id":"author id",
+             "username":"author name"
+             }
+           },
+           ...
+         ]
        }
      #+END_EXAMPLE
-** Get a question with id
-   - =get /questions/{id}=
+** Get question all list
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"getQuestions",
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "token": "user token",
-       "text": "",
-       "time": "",
-       "answer_list": {}
+       "result":"Success" or "Failed"
+       "questions":
+         [
+           {
+           "id":"question id",
+           "content":"xxxxxx",
+           "author":
+             {
+             "id":"author id",
+             "username":"author name"
+             }
+           },
+           ...
+         ]
        }
      #+END_EXAMPLE
 ** Update
-   - =put /questions/{id}=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"updateQuestion",
         "token": "user token",
-        "text": "",
-        "time": "",
+        "content": "xxxxxx",
+        "id": "question id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "question_id": ""
+       "result":"Success" or "Failed"
        }
      #+END_EXAMPLE
 ** Delete
-   - =delete /questions/{id}=
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"deleteQuestion",
+       "token": "user token",
+       "id": "question id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
+       {
+       "result":"Success" or "Failed"
+       }
      #+END_EXAMPLE
 * Answer
 ** Add
-   - =post /questions/{question_id}/answers=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"addAnswer",
        "token": "user token",
-       "content": "",
-       "time": "",
+       "content": "xxxxxx",
+       "id": "question id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "answer_id": ""
+       "result":"Success" or "Failed",
+       "id":"answer id"
        }
      #+END_EXAMPLE
-** Get answer list starts from id_xxx
-   - =get /questions/{question_id}/answers=
+** Get answer list of a question
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": "",
-       "start_id": "id_xxx",
-       "number": ""
+       "command":"getAnswers"
+       "id":"question id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
-       {
-       "answer_list":
-         {
-         ...
-         }
+       "result":"Success" or "Failed"
+       "answers":
+         [
+           {
+           "id":"answer id",
+           "content":"xxxxxx",
+           "author":
+             {
+             "id":"author id",
+             "username":"author name"
+             }
+           },
+           ...
+         ]
        }
-     #+END_EXAMPLE
-** Get a answer with id
-   - =get /questions/{question_id}/answers/{answer_id}=
+     #+END_EXAMPLE** Get answer list of a user
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"getAnswers",
+       "token": "user token"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
-       {
-       "token": "user token",
-       "content": "",
-       "time": "",
+       "result":"Success" or "Failed"
+       "answers":
+         [
+           {
+           "id":"answer id",
+           "content":"xxxxxx",
+           "author":
+             {
+             "id":"author id",
+             "username":"author name"
+             }
+           },
+           ...
+         ]
        }
      #+END_EXAMPLE
 ** Update
-   - =put /questions/{question_id}/answers/{answer_id}=
    - Request
      #+BEGIN_EXAMPLE
        {
+       "command":"updateAnswer",
         "token": "user token",
-        "content": "",
-        "time": "",
+        "content": "xxxxxx",
+        "id": "answer id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
        {
-       "answer_id": ""
+       "result":"Success" or "Failed"
        }
      #+END_EXAMPLE
 ** Delete
-   - =delete /questions/{question_id}/answers/{answer_id}=
    - Request
      #+BEGIN_EXAMPLE
        {
-       "token": ""
+       "command":"deleteAnswer",
+       "token": "user token",
+       "id": "answer id"
        }
      #+END_EXAMPLE
    - Response
      #+BEGIN_EXAMPLE
        HTTP 200
+       {
+       "result":"Success" or "Failed"
+       }
      #+END_EXAMPLE
