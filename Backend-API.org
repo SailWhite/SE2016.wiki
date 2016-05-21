@@ -1,3 +1,6 @@
+Call sailwhite.com/server.jsp?json=Request, 
+and get Response in json directly.
+
 * User
 ** Register
    - Request
