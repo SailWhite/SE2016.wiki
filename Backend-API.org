@@ -1,4 +1,4 @@
-Call sailwhite.com/server.jsp?json=Request, 
+Call sailwhite.com/server?json=Request, 
 and get Response in json directly.
 
 * User
