@@ -2,6 +2,7 @@ Call sailwhite.com/server?json=Request,
 and get Response in json directly.
 
 * User
+  黑盒测试：邓杰耀
 ** Register
    - Request
      #+BEGIN_EXAMPLE
@@ -37,6 +38,7 @@ and get Response in json directly.
        }
      #+END_EXAMPLE
 * Activity
+  黑盒测试：金颖
 ** Add
    - Request
      #+BEGIN_EXAMPLE
@@ -159,6 +161,7 @@ and get Response in json directly.
        }
      #+END_EXAMPLE
 * Notice
+  黑盒测试：玄远
 ** Add
    - Request
      #+BEGIN_EXAMPLE
@@ -241,6 +244,7 @@ and get Response in json directly.
        }
      #+END_EXAMPLE
 * Question
+  黑盒测试：张子寒
 ** Add
    - Request
      #+BEGIN_EXAMPLE
@@ -347,6 +351,7 @@ and get Response in json directly.
        }
      #+END_EXAMPLE
 * Answer
+  黑盒测试：王子晗
 ** Add
    - Request
      #+BEGIN_EXAMPLE
