@@ -1,5 +1,5 @@
-Call sailwhite.com/server?json=Request, 
-and get Response in json directly.
+- Call sailwhite.com/server?json=Request, and get Response in json directly.
+- 凡是Add方法的测试，需加入至少两个个有效项，一个用于测试update，delete等，另一个用于依赖类。
 
 * User
   - 黑盒测试：邓杰耀
