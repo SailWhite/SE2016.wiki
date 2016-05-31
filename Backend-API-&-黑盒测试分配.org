@@ -247,6 +247,7 @@
      #+END_EXAMPLE
 * Question
   - 黑盒测试：张子寒
+  - 依赖：User
 ** Add
    - Request
      #+BEGIN_EXAMPLE
