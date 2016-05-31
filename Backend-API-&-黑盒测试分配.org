@@ -1,4 +1,8 @@
 - Call sailwhite.com/server?json=Request, and get Response in json directly.
+- 黑盒测试按照本文档的内容来，不必参照代码。
+- 每个方法测试前输出process-大类名-方法名，这里的大类和方法都是指本文档中的。如process-User-regist。
+- 测试的方法是喂给Server.process一行json（字符串），看吐出来的json和预期是否相同，也就是说只会用到assertEquals。json写法参照Server.main中的。
+- 不要过多参考白盒测试内容，注意无效等价类的设计，有些参数可能有多个，比如token可以分为正确的，其它用户的和不存在的。
 - 凡是Add方法的测试，需加入至少两个个有效项，一个用于测试update，delete等，另一个用于依赖类。
 
 * User
